@@ -3,7 +3,7 @@ from flask_login import current_user, login_required
 
 from app import audit
 from app.extensions import db
-from app.models import Project, UserStory
+from app.models import RICE_IMPACT_VALUES, Project, UserStory
 from app.security import require_project_owner
 from app.stories import bp
 from app.stories.forms import MoveStoryForm, StoryEstimateForm, UserStoryForm
@@ -138,12 +138,23 @@ def _build_estimate_form(project, story):
     if not form.is_submitted():
         form.epic_id.data = story.epic_id or 0
         form.story_points.data = str(story.story_points) if story.story_points is not None else ""
-        form.rice_impact.data = str(story.rice_impact) if story.rice_impact is not None else ""
+        # Stored as float (2.0) but the choice values are "2", "0.5", ... — match by value,
+        # otherwise the select renders blank and the next save wipes the impact.
+        form.rice_impact.data = _impact_choice(story.rice_impact)
         form.rice_confidence.data = (
             str(story.rice_confidence) if story.rice_confidence is not None else ""
         )
         form.rice_effort.data = str(story.rice_effort) if story.rice_effort is not None else ""
     return form
+
+
+def _impact_choice(value):
+    if value is None:
+        return ""
+    for choice in RICE_IMPACT_VALUES:
+        if float(choice) == float(value):
+            return str(choice)
+    return ""
 
 
 def _build_move_form(project):

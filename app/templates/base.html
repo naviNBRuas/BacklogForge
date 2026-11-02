@@ -3,20 +3,8 @@
 <head>
   <meta charset="utf-8">
   <title>{% block title %}BacklogForge{% endblock %}</title>
-  <style>
-    body { font-family: sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
-    nav { display: flex; justify-content: space-between; margin-bottom: 1.5rem; }
-    nav a { margin-right: 1rem; }
-    .flash { padding: .5rem 1rem; margin-bottom: .5rem; border-radius: 4px; }
-    .flash.success { background: #d4edda; }
-    .flash.danger { background: #f8d7da; }
-    .flash.warning { background: #fff3cd; }
-    table { border-collapse: collapse; width: 100%; margin-bottom: 1rem; }
-    th, td { border: 1px solid #ccc; padding: .4rem .6rem; text-align: left; }
-    form.inline { display: inline; }
-    .field { margin-bottom: .75rem; }
-    label { display: block; font-weight: bold; }
-  </style>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
 </head>
 <body>
   <nav>
