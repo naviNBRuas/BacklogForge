@@ -67,7 +67,7 @@ Não aplicável no MVP — o sistema é autocontido, sem integração com APIs e
 
 ## 9. Aspectos de Licenciamento
 
-- Repositório e código publicados sob licença **MIT** (a definir/adicionar arquivo `LICENSE` no repositório) — permissiva, adequada para um trabalho acadêmico de portfólio público no GitHub.
+- Repositório e código publicados sob licença **MIT** (ver o arquivo `LICENSE` na raiz do repositório) — permissiva, adequada para um trabalho acadêmico de portfólio público no GitHub.
 - Todas as bibliotecas listadas em `tech-stack.md` (Flask, SQLAlchemy, Flask-Login, Flask-WTF, Flask-Talisman, argon2-cffi, cryptography, python-dotenv) são open source com licenças permissivas (BSD/MIT/Apache-2.0), compatíveis com uso e redistribuição do projeto.
 
 ## 10. Requisitos de Documentação

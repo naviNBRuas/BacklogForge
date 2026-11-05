@@ -36,19 +36,19 @@
 
 | Decision | Justification | Accepted constraint |
 |---|---|---|
-| Layered monolithic architecture (routes → services → models), no microservices | Academic scope and timeline; a single developer | Doesn't scale horizontally — acceptable, out of scope (see NFR §8) |
+| Layered monolithic architecture (routes → domain helpers → models), no microservices | Academic scope and timeline; a single developer | Doesn't scale horizontally — acceptable, out of scope (see NFR §8) |
 | RBAC implemented as a decorator (`@require_role("admin")`) applied on routes, not scattered manual checks | Centralizes the authorization rule in a single, independently testable spot | Every new route must remember to apply the decorator — mitigated with a review checklist on the Kanban board itself (the "Review" column) |
-| Audit log as its own table (`audit_logs`), written by a central service (`audit.log(user, action, entity)`) called explicitly from write operations | Avoids relying on database triggers (less portable) and keeps the "what to audit" decision in Python code, easy to describe here | The audit call can be forgotten in a new write operation — mitigated by concentrating all write operations in service methods (section 6), not directly in routes |
+| Audit log as its own table (`audit_logs`), written by a central module (`app/audit.py`, `audit.log(actor, action, entity_type, entity_id)`) called explicitly after every successful write | Avoids relying on database triggers (less portable) and keeps the "what to audit" decision in Python code, easy to describe here | The audit call can be forgotten in a new write route — mitigated by the automated test suite (`tests/`) asserting audit entries and by the Kanban "Review" column checklist |
 | Encryption at rest via a SQLAlchemy `TypeDecorator` (custom `EncryptedString` field) | Makes encryption transparent to the rest of the code — readers/writers of the field don't need to know it's encrypted | Equality search/indexing on the encrypted field is inefficient — acceptable since sensitive fields aren't used in filters/searches |
 | A single Product Backlog per project, created automatically on project creation (not exposed as a manual creation) | Reflects assignment requirement (5) directly in the flow, with no unnecessary extra screen | None — no relevant trade-off |
 
 ## 6. Architecture Mechanisms
 
-- **Routes (views) layer**: receives the HTTP request, validates input via `Flask-WTF`, delegates to the service layer, renders the Jinja2 template or redirects.
-- **Service layer**: pure/orchestrating functions (e.g., `project_service.create_project(user, data)`) that apply business rules (cascading Product Backlog creation, closed-value validation for story points/MoSCoW/RICE, RICE score calculation) and call the audit service.
+- **Routes (views) layer** (`app/<module>/routes.py`): receives the HTTP request, validates input via `Flask-WTF`, checks ownership/role, applies the business rule (e.g., creating the Product Backlog together with the project, returning a deleted sprint's stories to the Product Backlog), commits through the ORM, calls the audit module, and renders the Jinja2 template or redirects.
+- **Domain helpers** (`app/rice.py`, `app/security.py`, `app/audit.py`, `app/crypto.py`): small, framework-light modules holding the rules shared by several routes — the RICE formula, authorization checks, audit logging, and field encryption — each testable in isolation (`tests/test_rice.py`, `tests/test_crypto.py`). Closed-value validation (story points/MoSCoW/RICE) lives in the `Flask-WTF` forms' fixed choice lists.
 - **Model (SQLAlchemy) layer**: domain entities (section 7) and the `EncryptedString` `TypeDecorator` for sensitive fields.
-- **Authorization mechanism**: `@login_required` decorator (Flask-Login) + a custom `@require_role(role)` decorator that checks `current_user.role`; a `@require_project_owner` decorator that checks whether `current_user` owns the accessed project (prevents a user from accessing another user's resource via URL manipulation).
-- **Audit mechanism**: `audit_service.log(actor, action, entity_type, entity_id)` called at the end of every successful write operation in business services; queried only by the `/admin/audit-logs` route, protected by `@require_role("admin")`.
+- **Authorization mechanism** (`app/security.py`): `@login_required` decorator (Flask-Login) + a custom `@require_role(role)` decorator that checks `current_user.role`; a `require_project_owner(project)` check, called by every project-scoped route, that aborts with 403 when `current_user` does not own the accessed project (prevents a user from accessing another user's resource via URL manipulation).
+- **Audit mechanism** (`app/audit.py`): `audit.log(actor, action, entity_type, entity_id)` called at the end of every successful write operation (and on login, failed login, and signup); queried only by the `/admin/audit-logs` route, protected by `@require_role("admin")`.
 - **RICE calculation mechanism**: a pure function `calculate_rice(reach, impact, confidence, effort)` returning `(reach * impact * confidence) / effort`, used both for display and for sorting the backlog (requirement 19).
 
 ## 7. Architecture Abstractions
@@ -67,7 +67,7 @@ The central abstraction is the **User Story as an aggregate**: story points, MoS
 
 ## 8. Architecture by Perspective
 
-- **Logical perspective** (modules): `auth/`, `projects/`, `backlogs/`, `stories/`, `epics/`, `admin/` — each with `routes.py`, `services.py`, `forms.py`; `models.py` and `extensions.py` (SQLAlchemy/Login/Talisman instances) shared at the package root.
+- **Logical perspective** (modules): `auth/`, `projects/`, `backlogs/`, `stories/`, `epics/`, `criteria/`, `admin/` — each a Flask Blueprint with `routes.py` and `forms.py`; `models.py`, `extensions.py` (SQLAlchemy/Login/WTF/Talisman instances), and the domain helpers (`audit.py`, `security.py`, `rice.py`, `crypto.py`) shared at the package root.
 - **Process perspective**: a single synchronous HTTP request handled at a time by Flask's development server (`flask run`); no async/background job processing in the MVP.
 - **Data perspective**: see `database-design.md` — a single SQLite file, no replication.
 - **Deployment perspective**: see `infrastructure.md` — a single Flask process, served locally or by a simple service (Render/PythonAnywhere) behind HTTPS.
@@ -76,7 +76,7 @@ The central abstraction is the **User Story as an aggregate**: story points, MoS
 ## 9. Impact of the Tools Used on the Architecture
 
 - **Flask** (vs. Django): having no built-in ORM/auth/admin forces the explicit layered architecture described in section 6 — a deliberate decision to make the architecture easier to describe and defend in this document (see `tech-stack.md`).
-- **Flask-SQLAlchemy**: sets the data access pattern (Active Record-like via `db.Model`), shaping the service layer to manipulate ORM objects instead of raw SQL.
+- **Flask-SQLAlchemy**: sets the data access pattern (Active Record-like via `db.Model`), so routes and helpers manipulate ORM objects instead of raw SQL.
 - **Flask-Login**: imposes the `UserMixin` + `LoginManager.user_loader` pattern, which shapes how the user's `role` is loaded on every request (via `current_user.role`).
 - **Flask-WTF**: requires every write route to have a corresponding `Form` class, which naturally forces centralized per-form validation instead of scattered manual checks in views.
 - **Flask-Talisman**: applied once in the application factory (`create_app`), globally affects headers/cookies of every response with no changes required in individual views.

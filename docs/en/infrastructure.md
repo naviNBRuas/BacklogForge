@@ -15,7 +15,7 @@
 |---|---|
 | Runtime | Python 3.10 or newer |
 | Package manager | `pip` (+ `venv` for environment isolation) |
-| Framework and libraries | Flask, Flask-SQLAlchemy, Flask-Login, Flask-WTF, Flask-Talisman, argon2-cffi, cryptography, python-dotenv (full list and versions in `requirements.txt`, to be created together with the code) |
+| Framework and libraries | Flask, Flask-SQLAlchemy, Flask-Login, Flask-WTF, Flask-Talisman, argon2-cffi, cryptography, python-dotenv (full list and pinned versions in `requirements.txt`) |
 | Database | SQLite (built into Python — no separate database server installation) |
 | Application server (production) | `gunicorn` (or an equivalent WSGI server) behind a reverse proxy, if deployed publicly — for a local demo, `flask run` is enough |
 | Web server/proxy (production) | Optional: Nginx (or the hosting provider's own proxy) for TLS/HTTPS and extra headers |

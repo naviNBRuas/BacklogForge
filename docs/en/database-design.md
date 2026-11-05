@@ -165,7 +165,7 @@ erDiagram
 | `rice_effort` | INTEGER | same `CHECK` as `story_points`, nullable | Requirement 18. |
 | `created_at` | DATETIME | NOT NULL, default now | Creation date. |
 
-**Business constraint** (enforced in the service layer, not directly expressible as a simple SQLite `CHECK`): exactly one of `product_backlog_id` and `sprint_backlog_id` must be non-null — a story belongs to a single backlog at a time (requirement 8).
+**Business constraint** (enforced in the application layer (routes), not directly expressible as a simple SQLite `CHECK`): exactly one of `product_backlog_id` and `sprint_backlog_id` must be non-null — a story belongs to a single backlog at a time (requirement 8).
 
 ### `acceptance_criteria`
 
@@ -195,7 +195,7 @@ erDiagram
 ## Notes on Cascading Deletes
 
 - Deleting a `project` cascades to delete its `product_backlogs`, `sprint_backlogs`, `epics`, and all `user_stories` associated with those backlogs (and, in turn, their `acceptance_criteria`) — see US-08.
-- Deleting a `sprint_backlog` does **not** delete its `user_stories`: the service layer first reassigns `sprint_backlog_id = NULL` and `product_backlog_id = <the project's backlog>` before removing the sprint record — see US-14.
+- Deleting a `sprint_backlog` does **not** delete its `user_stories`: the sprint-delete route first reassigns `sprint_backlog_id = NULL` and `product_backlog_id = <the project's backlog>` before removing the sprint record — see US-14.
 - Deleting an `epic` only sets `epic_id = NULL` on linked stories (`ON DELETE SET NULL`), never deleting the story — see US-22.
 
 ## Encrypted-at-Rest Fields

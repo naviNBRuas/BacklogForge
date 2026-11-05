@@ -165,7 +165,7 @@ erDiagram
 | `rice_effort` | INTEGER | mesmo `CHECK` de `story_points`, nullable | Requisito 18. |
 | `created_at` | DATETIME | NOT NULL, default now | Data de criação. |
 
-**Restrição de negócio** (aplicada na camada de serviço, não expressável diretamente em `CHECK` simples do SQLite): exatamente um entre `product_backlog_id` e `sprint_backlog_id` deve ser não nulo — uma história pertence a um único backlog por vez (requisito 8).
+**Restrição de negócio** (aplicada na camada de aplicação (rotas), não expressável diretamente em `CHECK` simples do SQLite): exatamente um entre `product_backlog_id` e `sprint_backlog_id` deve ser não nulo — uma história pertence a um único backlog por vez (requisito 8).
 
 ### `acceptance_criteria`
 
@@ -195,7 +195,7 @@ erDiagram
 ## Notas sobre Exclusão em Cascata
 
 - Excluir um `project` exclui em cascata `product_backlogs`, `sprint_backlogs`, `epics` e todas as `user_stories` associadas a esses backlogs (e, por sua vez, seus `acceptance_criteria`) — ver US-08.
-- Excluir um `sprint_backlog` **não** exclui suas `user_stories`: a camada de serviço primeiro reatribui `sprint_backlog_id = NULL` e `product_backlog_id = <backlog do projeto>` antes de remover o registro do sprint — ver US-14.
+- Excluir um `sprint_backlog` **não** exclui suas `user_stories`: a rota de exclusão de sprint primeiro reatribui `sprint_backlog_id = NULL` e `product_backlog_id = <backlog do projeto>` antes de remover o registro do sprint — ver US-14.
 - Excluir um `epic` apenas define `epic_id = NULL` nas histórias vinculadas (`ON DELETE SET NULL`), nunca excluindo a história — ver US-22.
 
 ## Campos Cifrados em Repouso
