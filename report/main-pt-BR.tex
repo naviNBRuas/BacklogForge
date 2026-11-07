@@ -1,0 +1,173 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts%
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english,brazilian]{babel}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{bookmark}
+\usepackage{eso-pic}
+\usepackage[section]{placeins}
+\usepackage{tikz}
+\usepackage{hyperref}
+\usepackage{url}
+
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
+
+% Marca d'água no fundo de todas as páginas.
+\AddToShipoutPictureBG{%
+\begin{tikzpicture}[remember picture,overlay]
+\node[opacity=0.06,inner sep=0pt] at (current page.center) {\includegraphics[width=0.48\paperwidth]{figures/unb-logo-square.png}};
+\end{tikzpicture}%
+}
+
+\title{%
+\includegraphics[width=0.95\textwidth]{figures/unb-logo-wide.jpg}\\[-0.8ex]
+\vspace{0.4ex}
+BacklogForge: Sistema Web para Gestão Ágil de Requisitos com Histórias de Usuário, MoSCoW e RICE}
+
+\author{%
+\IEEEauthorblockN{Navinchandry Bittencourt Ruas}
+\IEEEauthorblockA{Departamento de Ciência da Computação\\
+Universidade de Brasília\\
+Matrícula: 241034353\\
+241034353@aluno.unb.br}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Este relatório apresenta o BacklogForge, trabalho prático da disciplina Engenharia de Software (CIC0105). O BacklogForge é um sistema web de apoio à gestão de requisitos em projetos que usam histórias de usuário: projetos, product backlog, sprint backlogs, épicos, histórias no formato \emph{Como / Eu quero / Para}, critérios de aceitação no formato \emph{Dado / Quando / Então}, story points, etiquetas MoSCoW e pontuação RICE. O relatório resume os nove artefatos exigidos, do gerenciamento com Kanban à infraestrutura de implantação, e descreve o protótipo em Flask, seus mecanismos de segurança e como foi testado.
+\end{abstract}
+
+\noindent Palavras-chave: engenharia de software, gestão de requisitos, histórias de usuário, Kanban, Flask
+
+\vspace{1\baselineskip}
+
+\begin{otherlanguage}{english}
+\begin{abstract}
+This report presents BacklogForge, the practical assignment for the Software Engineering course (CIC0105): a web system for requirements management based on user stories, with projects, a product backlog, sprint backlogs, epics, acceptance criteria, story points, MoSCoW, and RICE. It summarizes the nine required artifacts and describes the Flask prototype, its security mechanisms, and its tests.
+\end{abstract}
+\noindent Keywords: software engineering, requirements management, user stories, Kanban, Flask
+\end{otherlanguage}
+
+% ===============================================================
+\section{Introdução}
+Equipes ágeis expressam requisitos funcionais como histórias de usuário, agrupam-nas em épicos, refinam-nas com critérios de aceitação e as priorizam com técnicas como MoSCoW e RICE~\cite{cohn,sommerville}. O enunciado pede um sistema que apoie exatamente esse fluxo (19 requisitos funcionais), construído por um processo iterativo e incremental gerenciado com Kanban~\cite{anderson} e documentado por nove artefatos.
+
+O BacklogForge é a solução individual para esse enunciado. A Seção~\ref{sec:process} descreve o processo de gerenciamento; a Seção~\ref{sec:req}, os artefatos de requisitos; a Seção~\ref{sec:design}, o projeto de arquitetura, banco de dados e interface; a Seção~\ref{sec:proto}, o protótipo e seus testes; a Seção~\ref{sec:infra}, a infraestrutura de implantação; e a Seção~\ref{sec:concl} conclui. Todos os artefatos estão disponíveis no repositório em português e em inglês (\url{https://github.com/naviNBRuas/BacklogForge}).
+
+% ===============================================================
+\section{Gerenciamento do Projeto com Kanban}\label{sec:process}
+O projeto foi gerenciado em um quadro Kanban com cinco colunas: \emph{Backlog} (todo o trabalho identificado), \emph{A Fazer} (priorizado e pronto), \emph{Em Progresso} (limite de WIP igual a 1, por ser um trabalho individual), \emph{Em Revisão} (autorrevisão contra os critérios de avaliação) e \emph{Concluído}. Cada cartão registra nome, descrição, responsável, prioridade, estimativa de tamanho (P/M/G), status e datas de criação e conclusão, e cada transição de coluna é registrada com data e observação. O quadro cresceu dos nove artefatos exigidos para 29 cartões, incluindo um cartão por épico de implementação e cartões para as lacunas encontradas em duas auditorias: uma contra o enunciado (documento de autoria, exportação para PDF, roteiro do vídeo e uma história de ordenação não implementada) e uma revisão final ponta a ponta antes da entrega (defeitos de interface e de formulário, e uma descrição de arquitetura desatualizada).
+
+% ===============================================================
+\section{Requisitos}\label{sec:req}
+\subsection{Visão e Escopo}
+O documento de visão descreve o problema (requisitos espalhados em planilhas e em gerenciadores de tarefas genéricos que não impõem os modelos de história e de critério), o posicionamento pretendido no mercado (uma alternativa leve e voltada ao ensino a ferramentas como o Jira), as partes interessadas, o ambiente dos usuários e um resumo das funcionalidades, dos requisitos não funcionais e da solução proposta.
+
+\subsection{Requisitos Funcionais como Histórias de Usuário}
+Os 19 requisitos funcionais foram refinados em 38 histórias de usuário agrupadas em nove épicos (Tabela~\ref{tab:epics}), cada uma escrita na perspectiva do usuário final no modelo \emph{Como\ldots{} Eu quero\ldots{} Para\ldots}, com critérios de aceitação e etiqueta MoSCoW. Uma tabela de rastreabilidade liga cada requisito do enunciado às histórias que o atendem.
+
+\begin{table}[!htbp]
+\centering
+\caption{Épicos e histórias de usuário}\label{tab:epics}
+\begin{tabular}{p{4.6cm} p{2.1cm}}
+\toprule
+\textbf{Épico} & \textbf{Histórias}\\
+\midrule
+1. Autenticação e conta & US-01 a US-04\\
+2. Projetos & US-05 a US-08\\
+3. Product backlog & US-09, US-10\\
+4. Sprint backlogs & US-11 a US-14\\
+5. Histórias (CRUD, movimentação) & US-15 a US-19\\
+6. Épicos & US-20 a US-23\\
+7. Critérios de aceitação & US-24 a US-27\\
+8. Story points, MoSCoW, RICE & US-28 a US-32\\
+9. RBAC, segurança, auditoria & US-33 a US-38\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Requisitos Não Funcionais}
+A especificação de requisitos de sistema cobre atributos de qualidade (usabilidade, desempenho, manutenibilidade, portabilidade, auditabilidade, testabilidade), segurança (hash de senhas com Argon2~\cite{argon2}, controle de acesso baseado em papéis, proteção contra CSRF, cookies e cabeçalhos HTTP seguros, criptografia em repouso), interfaces com o usuário, com dispositivos e com outros sistemas, conformidade com o OWASP Top~10~\cite{owasp} e o OWASP ASVS nível~1, restrições de projeto, licenciamento (MIT) e documentação.
+
+% ===============================================================
+\section{Projeto}\label{sec:design}
+\subsection{Arquitetura}
+O BacklogForge é um monólito em camadas (Fig.~\ref{fig:architecture}) construído com Flask~\cite{flask}. Cada área funcional é um Blueprint com suas próprias rotas e formulários; as regras transversais ficam em pequenos módulos de domínio: \texttt{security.py} (decorator \texttt{require\_role} e verificação de posse do projeto), \texttt{audit.py} (registro de auditoria), \texttt{rice.py} (fórmula RICE) e \texttt{crypto.py} (um \texttt{TypeDecorator} do SQLAlchemy que criptografa campos de forma transparente com Fernet). O Flask-Talisman aplica uma Content Security Policy restritiva e cookies seguros a todas as respostas. O architecture notebook também registra objetivos, suposições, dependências, decisões com seus compromissos, perspectivas e o impacto de cada framework no projeto.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{figures/fig1-architecture.pdf}
+\caption{Arquitetura do BacklogForge: navegador, Blueprints Flask com mecanismos de segurança transversais, ORM e SQLite.}\label{fig:architecture}
+\end{figure}
+
+\subsection{Projeto Físico de Banco de Dados}
+O banco tem oito tabelas: \texttt{users}, \texttt{projects}, \texttt{product\_backlogs} (\texttt{project\_id} único, garantindo um product backlog por projeto), \texttt{sprint\_backlogs}, \texttt{epics}, \texttt{user\_stories} (pertencente a exatamente um backlog, opcionalmente ligada a um épico, com story points, MoSCoW e as quatro entradas do RICE), \texttt{acceptance\_criteria} e \texttt{audit\_logs}. O documento de projeto traz um diagrama ER e, para cada tabela, colunas, chaves, relacionamentos e propósito, além das regras de exclusão em cascata.
+
+\subsection{Projeto de Interface com o Usuário}
+Quatro storyboards, cada um uma sequência de wireframes simples, cobrem os cenários principais: cadastro e criação do primeiro projeto; escrita de uma história com critérios e estimativas; planejamento de uma sprint movendo histórias entre backlogs; e uso do painel do administrador.
+
+% ===============================================================
+\section{Protótipo}\label{sec:proto}
+O protótipo implementa as 38 histórias com páginas Jinja2 renderizadas no servidor sobre SQLite. Criar um projeto cria automaticamente seu product backlog (Fig.~\ref{fig:projects}). O product backlog pode ser ordenado pela pontuação RICE ou pela prioridade MoSCoW (Fig.~\ref{fig:backlog}). Na página da história (Fig.~\ref{fig:story}) o usuário atribui story points (0, 1, 2, 3, 5, 8, \ldots, 55), etiqueta MoSCoW, épico e as entradas do RICE (alcance em número de usuários; impacto 3/2/1/0,5/0,25; confiança 100/80/50\%; esforço em story points), e a pontuação $(R \times I \times C)/E$ é calculada. A mesma página move a história para uma sprint (Fig.~\ref{fig:sprint}) e gerencia seus critérios de aceitação. Administradores veem um painel e um log de auditoria filtrável por usuário e ação (Fig.~\ref{fig:audit}); usuários comuns que tentam acessá-lo recebem HTTP~403. A interface do protótipo está em inglês.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{figures/projects.png}
+\caption{Lista de projetos de um usuário autenticado.}\label{fig:projects}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{figures/product-backlog.png}
+\caption{Product backlog ordenado pela pontuação RICE.}\label{fig:backlog}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/story-detail.png}
+\caption{História de usuário com estimativas, pontuação RICE, movimentação e critérios de aceitação Dado/Quando/Então.}\label{fig:story}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{figures/sprint.png}
+\caption{Sprint backlog após receber duas histórias.}\label{fig:sprint}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/audit-log.png}
+\caption{Log de auditoria do administrador (protegido por RBAC).}\label{fig:audit}
+\end{figure}
+
+\subsection{Testes}
+Uma suíte automatizada de 20 testes \texttt{pytest} cobre cadastro e hash de senha, auditoria de falhas de login, redirecionamento de usuários anônimos, isolamento entre projetos de usuários diferentes, CRUD de todas as entidades, movimentação de histórias e exclusão de sprints, a fórmula RICE, ordenação por RICE e MoSCoW, acesso exclusivo do administrador, criptografia em repouso e as correções de uma revisão de segurança. O teste de sistema exigido pelo enunciado é demonstrado no vídeo, que segue um roteiro com um cenário de sucesso por serviço (Épicos 1--9).
+
+Nos testes finais, dois defeitos foram encontrados e corrigidos: a CSP restritiva bloqueava a folha de estilos inline e as confirmações de exclusão (movidas para arquivos estáticos), e o formulário da história não pré-selecionava valores inteiros de impacto (ex.: 2 armazenado como 2.0), de modo que salvá-lo novamente apagava o impacto. Um teste de regressão cobre agora o segundo defeito.
+
+% ===============================================================
+\section{Infraestrutura de Implantação}\label{sec:infra}
+\emph{Hardware:} qualquer máquina com Python 3.10+; 1~vCPU, 512~MB de RAM e cerca de 100~MB de disco bastam. \emph{Software:} Python, pip/venv, as bibliotecas com versões fixadas em \texttt{requirements.txt}, SQLite (incluído no Python) e, para implantação pública, um servidor WSGI como o gunicorn atrás de um proxy reverso com HTTPS. \emph{Serviços:} repositório Git (GitHub), certificado TLS quando exposto além do localhost e, opcionalmente, um serviço de hospedagem como Render ou PythonAnywhere. Segredos (\texttt{SECRET\_KEY}, \texttt{ENCRYPTION\_KEY}, credenciais do administrador) são fornecidos por variáveis de ambiente e nunca versionados.
+
+% ===============================================================
+\section{Conclusões}\label{sec:concl}
+O BacklogForge atende aos 19 requisitos funcionais do enunciado e vai além deles com controle de acesso por papéis real, criptografia em repouso e trilha de auditoria, mantendo uma arquitetura pequena e explicável. Manter todos os artefatos sob controle de versão, em português e inglês, e rastrear cada requisito até histórias, código e testes tornou a auditoria final simples e revelou as poucas lacunas restantes. As principais limitações são o uso de um único arquivo SQLite e de um único processo, adequados ao uso individual e acadêmico, mas não a equipes concorrentes, e a ausência de colaboração entre usuários no mesmo projeto. Como trabalho futuro, sugerem-se projetos compartilhados com papéis por projeto, uma visão de quadro da sprint e uma API JSON para integração com outras ferramentas.
+
+% ---------------------------------------------------------------
+\begin{thebibliography}{10}
+\bibitem{sommerville} I. Sommerville, \emph{Engenharia de Software}, 10ª ed. Pearson, 2018.
+\bibitem{cohn} M. Cohn, \emph{User Stories Applied: For Agile Software Development}. Addison-Wesley, 2004.
+\bibitem{anderson} D. J. Anderson, \emph{Kanban: Successful Evolutionary Change for Your Technology Business}. Blue Hole Press, 2010.
+\bibitem{owasp} OWASP Foundation, ``OWASP Top 10:2021'', disponível em \url{https://owasp.org/Top10/}.
+\bibitem{argon2} A. Biryukov, D. Dinu, D. Khovratovich e S. Josefsson, \emph{Argon2 Memory-Hard Function for Password Hashing and Proof-of-Work Applications}, RFC 9106, set. 2021.
+\bibitem{flask} Pallets Projects, ``Flask Documentation (3.0.x)'', disponível em \url{https://flask.palletsprojects.com/}.
+\end{thebibliography}
+
+\end{document}

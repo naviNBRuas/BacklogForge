@@ -1,0 +1,55 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+
+\definecolor{navy}{HTML}{163B65}
+\definecolor{bluefill}{HTML}{F2F6FB}
+\definecolor{greenfill}{HTML}{EFF7F4}
+\definecolor{grayfill}{HTML}{F7F8FA}
+\definecolor{textgray}{HTML}{4A5563}
+
+% BacklogForge architecture: browser -> Flask monolith (blueprints + cross-cutting
+% mechanisms) -> SQLAlchemy -> SQLite. Build: pdflatex fig1-architecture.tex
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily, >=Latex, every node/.style={align=center},
+  box/.style={rounded corners=2.2mm, draw=navy, line width=0.9pt, fill=white,
+              minimum height=17mm, inner sep=3.5mm},
+  small/.style={rounded corners=1.5mm, draw=navy!70, line width=0.6pt, fill=white,
+              font=\sffamily\footnotesize, inner sep=1.6mm, minimum width=19mm},
+  arrow/.style={{Latex[length=2.4mm]}-{Latex[length=2.4mm]}, line width=1pt, draw=textgray}
+]
+% Client
+\node[box, fill=grayfill, minimum width=34mm] (client) {\textbf{Browser}\\HTML forms\\(Jinja2 pages)};
+
+% Flask application: blueprints
+\node[small, right=22mm of client, yshift=9mm] (auth) {auth};
+\node[small, right=2mm of auth] (projects) {projects};
+\node[small, right=2mm of projects] (backlogs) {backlogs};
+\node[small, below=2mm of auth] (stories) {stories};
+\node[small, right=2mm of stories] (epics) {epics};
+\node[small, right=2mm of epics] (criteria) {criteria};
+\node[small, below=2mm of epics, fill=navy!8] (admin) {admin};
+
+% Cross-cutting mechanisms
+\node[small, below=6mm of admin, minimum width=63mm, fill=greenfill] (cross)
+  {Talisman (CSP, HSTS, secure cookies) \textbullet\ CSRF (Flask-WTF)\\
+   Flask-Login \textbullet\ RBAC (\texttt{require\_role}) \textbullet\ audit log \textbullet\ RICE};
+
+\begin{scope}[on background layer]
+\node[box, fill=bluefill, fit=(auth)(backlogs)(admin)(cross), inner sep=4mm,
+      label={[font=\sffamily\bfseries, text=navy]above:Flask application (Blueprints)}] (app) {};
+\end{scope}
+
+% Persistence
+\node[box, right=22mm of app, fill=grayfill, minimum width=36mm] (orm)
+  {\textbf{SQLAlchemy ORM}\\models + Fernet\\\texttt{EncryptedString}};
+\node[box, below=10mm of orm, fill=greenfill, minimum width=36mm] (db)
+  {\textbf{SQLite}\\single file\\8 tables};
+
+\draw[arrow] (client.east) -- node[above, font=\scriptsize, text=textgray] {HTTP(S)} (client.east -| app.west);
+\draw[arrow] (app.east |- orm.west) -- node[above, font=\scriptsize, text=textgray] {ORM} (orm.west);
+\draw[arrow] (orm.south) -- node[right, font=\scriptsize, text=textgray] {SQL} (db.north);
+\end{tikzpicture}
+\end{document}
