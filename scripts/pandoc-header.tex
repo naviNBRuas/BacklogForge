@@ -5,3 +5,6 @@
 \setlength{\LTright}{0pt}
 \usepackage{float}
 \floatplacement{figure}{H}
+% Smaller, ragged-right tables so wide tables fit the page.
+\usepackage{etoolbox}
+\AtBeginEnvironment{longtable}{\footnotesize\raggedright}
