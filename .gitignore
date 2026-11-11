@@ -24,3 +24,16 @@ instance/
 
 # Logs
 *.log
+
+# LaTeX build output (report PDFs are generated, like dist/)
+report/*.aux
+report/*.log
+report/*.out
+report/*.fls
+report/*.fdb_latexmk
+report/main*.pdf
+report/figures/*.aux
+report/figures/*.log
+
+# Python tooling
+.pytest_cache/
