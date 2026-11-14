@@ -4,10 +4,10 @@ from wtforms.validators import DataRequired, Length, Optional
 
 
 class ProductBacklogForm(FlaskForm):
-    notes = TextAreaField("Notes")
+    notes = TextAreaField("Notas")
 
 
 class SprintBacklogForm(FlaskForm):
-    name = StringField("Name", validators=[DataRequired(), Length(max=200)])
-    start_date = DateField("Start date", validators=[Optional()])
-    end_date = DateField("End date", validators=[Optional()])
+    name = StringField("Nome", validators=[DataRequired(), Length(max=200)])
+    start_date = DateField("Data de início", validators=[Optional()])
+    end_date = DateField("Data de término", validators=[Optional()])

@@ -2,6 +2,7 @@ from datetime import datetime
 
 from flask_login import UserMixin
 
+from app.crypto import EncryptedString
 from app.extensions import db
 
 STORY_POINTS_VALUES = (0, 1, 2, 3, 5, 8, 13, 21, 34, 55)
@@ -35,6 +36,7 @@ class Project(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(200), nullable=False)
     description = db.Column(db.Text)
+    private_notes = db.Column(EncryptedString(4000))  # sensível: cifrado em repouso (Fernet)
     owner_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=False)
     created_at = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
 

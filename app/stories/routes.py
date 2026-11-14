@@ -134,7 +134,7 @@ def _get_story_or_404(project, story_id):
 
 def _build_estimate_form(project, story):
     form = StoryEstimateForm(obj=story)
-    form.epic_id.choices = [(0, "(none)")] + [(e.id, e.name) for e in project.epics]
+    form.epic_id.choices = [(0, "(nenhum)")] + [(e.id, e.name) for e in project.epics]
     if not form.is_submitted():
         form.epic_id.data = story.epic_id or 0
         form.story_points.data = str(story.story_points) if story.story_points is not None else ""

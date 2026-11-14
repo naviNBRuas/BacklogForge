@@ -24,7 +24,7 @@ def signup():
     form = SignupForm()
     if form.validate_on_submit():
         if User.query.filter_by(email=form.email.data).first():
-            flash("An account with this email already exists.", "danger")
+            flash("Já existe uma conta com este e-mail.", "danger")
             return render_template("auth/signup.html", form=form)
 
         user = User(
@@ -34,7 +34,7 @@ def signup():
         db.session.add(user)
         db.session.commit()
         audit.log(user, "signup", "user", user.id)
-        flash("Account created. Please log in.", "success")
+        flash("Conta criada. Faça login.", "success")
         return redirect(url_for("auth.login"))
 
     return render_template("auth/signup.html", form=form)
@@ -57,7 +57,7 @@ def login():
             return redirect(url_for("projects.index"))
 
         audit.log(None, "login_failed", "user", None)
-        flash("Invalid email or password.", "danger")
+        flash("E-mail ou senha inválidos.", "danger")
 
     return render_template("auth/login.html", form=form)
 

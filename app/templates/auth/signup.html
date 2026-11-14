@@ -1,7 +1,7 @@
 {% extends "base.html" %}
-{% block title %}Sign up{% endblock %}
+{% block title %}Cadastrar-se{% endblock %}
 {% block content %}
-<h1>Create account</h1>
+<h1>Criar conta</h1>
 <form method="post">
   {{ form.hidden_tag() }}
   <div class="field">{{ form.email.label }} {{ form.email() }}
@@ -10,7 +10,7 @@
     {% for e in form.password.errors %}<div class="flash danger">{{ e }}</div>{% endfor %}</div>
   <div class="field">{{ form.confirm_password.label }} {{ form.confirm_password() }}
     {% for e in form.confirm_password.errors %}<div class="flash danger">{{ e }}</div>{% endfor %}</div>
-  <button type="submit">Create account</button>
+  <button type="submit">Criar conta</button>
 </form>
-<p>Already have an account? <a href="{{ url_for('auth.login') }}">Log in</a></p>
+<p>Já tem conta? <a href="{{ url_for('auth.login') }}">Entrar</a></p>
 {% endblock %}

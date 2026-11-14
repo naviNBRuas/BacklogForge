@@ -3,21 +3,21 @@
 {% block content %}
 <p><a href="{{ url_for('projects.detail', project_id=project.id) }}">&larr; {{ project.name }}</a></p>
 <h1>Product Backlog</h1>
-<p><a href="{{ url_for('stories.create', project_id=project.id) }}">+ New Story</a></p>
+<p><a href="{{ url_for('stories.create', project_id=project.id) }}">+ Nova História</a></p>
 
 <p>
-  Sort by:
-  <a href="{{ url_for('backlogs.product', project_id=project.id) }}">default</a> |
+  Ordenar por:
+  <a href="{{ url_for('backlogs.product', project_id=project.id) }}">padrão</a> |
   <a href="{{ url_for('backlogs.product', project_id=project.id, sort='rice') }}">RICE</a> |
   <a href="{{ url_for('backlogs.product', project_id=project.id, sort='moscow') }}">MoSCoW</a>
 </p>
 
 {% if stories %}
 <table>
-  <tr><th>Story</th><th>Points</th><th>MoSCoW</th><th>RICE</th></tr>
+  <tr><th>História</th><th>Pontos</th><th>MoSCoW</th><th>RICE</th></tr>
   {% for story in stories %}
   <tr>
-    <td><a href="{{ url_for('stories.detail', project_id=project.id, story_id=story.id) }}">As a {{ story.role_text }}, I want {{ story.action_text }}</a></td>
+    <td><a href="{{ url_for('stories.detail', project_id=project.id, story_id=story.id) }}">Como {{ story.role_text }}, eu quero {{ story.action_text }}</a></td>
     <td>{{ story.story_points if story.story_points is not none else '—' }}</td>
     <td>{{ story.moscow or '—' }}</td>
     <td>{{ '%.1f'|format(story.rice_score) if story.rice_score is not none else '—' }}</td>
@@ -25,13 +25,13 @@
   {% endfor %}
 </table>
 {% else %}
-<p>No stories yet.</p>
+<p>Nenhuma história ainda.</p>
 {% endif %}
 
-<h2>Notes</h2>
+<h2>Notas</h2>
 <form method="post">
   {{ form.hidden_tag() }}
   {{ form.notes() }}
-  <button type="submit">Save notes</button>
+  <button type="submit">Salvar notas</button>
 </form>
 {% endblock %}

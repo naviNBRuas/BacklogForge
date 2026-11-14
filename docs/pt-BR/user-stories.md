@@ -320,7 +320,7 @@ Como **usuário**, eu quero que minha senha seja armazenada com hash forte e min
 **Story Points**: 5 · **MoSCoW**: M · **RICE**: R=100, I=3, C=100%, E=5 → **60**
 
 ### US-38 — Criptografia de dados sensíveis em repouso
-Como **usuário**, eu quero que campos marcados como sensíveis (ex.: notas privadas de projeto, se existirem) sejam cifrados no banco de dados, para que um vazamento do arquivo SQLite não exponha esses dados em texto claro.
+Como **usuário**, eu quero que campos marcados como sensíveis (ex.: as notas privadas do projeto, campo `private_notes`) sejam cifrados no banco de dados, para que um vazamento do arquivo SQLite não exponha esses dados em texto claro.
 
 - **Critério de aceitação 1**: Dado que um campo é marcado como sensível no modelo de dados, quando ele é gravado no banco, então seu valor é cifrado (Fernet/AES) e não aparece em texto claro em uma inspeção direta do arquivo `.sqlite3`.
 - **Critério de aceitação 2**: Dado que o campo é lido de volta pela aplicação, quando exibido ao usuário autorizado, então aparece decifrado normalmente.

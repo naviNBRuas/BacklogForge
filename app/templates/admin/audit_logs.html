@@ -1,20 +1,22 @@
 {% extends "base.html" %}
-{% block title %}Audit Log{% endblock %}
+{% block title %}Log de Auditoria{% endblock %}
 {% block content %}
-<p><a href="{{ url_for('admin.dashboard') }}">&larr; Admin Dashboard</a></p>
-<h1>Audit Log</h1>
+<p><a href="{{ url_for('admin.dashboard') }}">&larr; Painel do Administrador</a></p>
+<h1>Log de Auditoria</h1>
 <form method="get">
   <select name="user_id">
-    <option value="">All users</option>
+    <option value="">Todos os usuários</option>
     {% for user in users %}
     <option value="{{ user.id }}" {{ 'selected' if user.id == selected_user_id }}>{{ user.email }}</option>
     {% endfor %}
   </select>
-  <input type="text" name="action" placeholder="action" value="{{ selected_action or '' }}">
-  <button type="submit">Filter</button>
+  <input type="text" name="action" placeholder="ação" value="{{ selected_action or '' }}">
+  <label>De <input type="date" name="date_from" value="{{ date_from }}"></label>
+  <label>Até <input type="date" name="date_to" value="{{ date_to }}"></label>
+  <button type="submit">Filtrar</button>
 </form>
 <table>
-  <tr><th>Timestamp</th><th>User</th><th>Action</th><th>Entity</th></tr>
+  <tr><th>Data/hora</th><th>Usuário</th><th>Ação</th><th>Entidade</th></tr>
   {% for log in logs %}
   <tr>
     <td>{{ log.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</td>

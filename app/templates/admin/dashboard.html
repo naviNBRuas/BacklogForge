@@ -1,10 +1,10 @@
 {% extends "base.html" %}
-{% block title %}Admin Dashboard{% endblock %}
+{% block title %}Painel do Administrador{% endblock %}
 {% block content %}
-<h1>Admin Dashboard</h1>
+<h1>Painel do Administrador</h1>
 <ul>
-  <li><a href="{{ url_for('admin.users') }}">Users</a> ({{ user_count }})</li>
-  <li><a href="{{ url_for('admin.projects') }}">Projects</a> ({{ project_count }})</li>
-  <li><a href="{{ url_for('admin.audit_logs') }}">Audit Log</a></li>
+  <li><a href="{{ url_for('admin.users') }}">Usuários</a> ({{ user_count }})</li>
+  <li><a href="{{ url_for('admin.projects') }}">Projetos</a> ({{ project_count }})</li>
+  <li><a href="{{ url_for('admin.audit_logs') }}">Log de Auditoria</a></li>
 </ul>
 {% endblock %}

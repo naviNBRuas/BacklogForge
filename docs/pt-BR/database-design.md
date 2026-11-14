@@ -29,6 +29,7 @@ erDiagram
         int id PK
         string name
         text description
+        text private_notes "cifrado (Fernet)"
         int owner_id FK
         datetime created_at
     }
@@ -106,6 +107,7 @@ erDiagram
 | `id` | INTEGER | PK, autoincrement | Identificador único. |
 | `name` | VARCHAR(200) | NOT NULL | Nome do projeto. |
 | `description` | TEXT | opcional | Descrição livre. |
+| `private_notes` | TEXT (cifrado) | opcional, tipo `EncryptedString` | Notas privadas do projeto, cifradas com Fernet antes de serem gravadas (US-38). No arquivo SQLite o valor aparece como texto cifrado. |
 | `owner_id` | INTEGER | FK → `users.id`, NOT NULL | Dono/criador do projeto. |
 | `created_at` | DATETIME | NOT NULL, default now | Data de criação. |
 
@@ -200,4 +202,4 @@ erDiagram
 
 ## Campos Cifrados em Repouso
 
-Nenhum campo do schema acima é sensível o suficiente para exigir cifragem no MVP atual (a única credencial, `password_hash`, já é um hash irreversível, não uma cifragem). O mecanismo `EncryptedString` descrito em `architecture-notebook.md` §5–6 fica disponível para uso imediato caso um campo sensível seja adicionado no futuro (ex.: um campo de notas privadas em `projects`), sem necessidade de mudança de arquitetura.
+O campo `projects.private_notes` usa o tipo `EncryptedString` (ver `architecture-notebook.md` §5–6): o valor é cifrado com Fernet (AES) antes de ser gravado e decifrado ao ser lido pela aplicação, de forma transparente para as rotas. A única credencial, `password_hash`, já é um hash Argon2 irreversível, e por isso não é cifrada.

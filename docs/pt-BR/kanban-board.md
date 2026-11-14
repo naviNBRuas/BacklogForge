@@ -57,6 +57,8 @@ Cada cartão registra: **Nome**, **Descrição**, **Responsável** (sempre o aut
 | Alinhar architecture notebook ao código | O notebook descrevia uma camada `services.py` inexistente no código — reescrito para a estrutura real de rotas + módulos de domínio (PT-BR + EN) | Navinchandry Bittencourt Ruas | Alta | P | Concluído | 2026-11-02 | 2026-11-05 |
 | README em português + metadados do repositório | `README_PT_BR.md`, `pytest.ini`, descrição e tópicos do GitHub | Navinchandry Bittencourt Ruas | Baixa | P | Concluído | 2026-11-09 | 2026-11-11 |
 | Empacotar entrega (ZIP + teste de descompactação) | Nome `ESW-241034353.ZIP`, checar integridade e ausência de vírus | Navinchandry Bittencourt Ruas | Alta | P | Concluído | 2026-08-27 | 2026-11-11 |
+| Correções da autoavaliação (protótipo) | Filtro de período no log de auditoria (US-36), campo `private_notes` cifrado com `EncryptedString` (US-38), interface traduzida para português | Navinchandry Bittencourt Ruas | Alta | M | Concluído | 2026-11-14 | 2026-11-14 |
+| Correções da autoavaliação (documentação) | Infraestrutura (sem migrações; `gunicorn run:app`), contagem de tabelas, storyboard de épicos/ordenação, contagem de testes | Navinchandry Bittencourt Ruas | Média | P | Concluído | 2026-11-14 | 2026-11-14 |
 
 > WIP atual (coluna Em Progresso): **1/1** — respeitando o limite. Novos cartões são adicionados ao Backlog conforme subtarefas emergem (ex.: os 8 cartões de implementação acima nasceram da quebra do Backlog de histórias de usuário em épicos, quando esse cartão foi concluído).
 
@@ -83,7 +85,7 @@ Cada cartão registra: **Nome**, **Descrição**, **Responsável** (sempre o aut
 | 2026-09-10 | Architecture notebook | A Fazer → Em Progresso | Puxado para próximo: as decisões de segurança/RBAC da NFR (item anterior) são pré-requisito direto dos mecanismos de arquitetura a descrever aqui. |
 | 2026-09-13 | Architecture notebook | Em Progresso → Em Revisão → Concluído | Documento cobre objetivos, suposições, dependências, decisões/restrições, mecanismos, abstrações, perspectivas e impacto das ferramentas — conferido contra o critério de avaliação 05. |
 | 2026-09-13 | Projeto físico de banco de dados | Backlog → A Fazer → Em Progresso | Puxado para próximo: as entidades e relacionamentos já definidos na seção 7 do Architecture notebook são a base direta do schema físico. |
-| 2026-09-16 | Projeto físico de banco de dados | Em Progresso → Em Revisão → Concluído | Diagrama ER (mermaid) + 7 tabelas descritas (nome, colunas, chaves, relacionamentos, propósito) — conferido contra o critério de avaliação 07. |
+| 2026-09-16 | Projeto físico de banco de dados | Em Progresso → Em Revisão → Concluído | Diagrama ER (mermaid) + 8 tabelas descritas (nome, colunas, chaves, relacionamentos, propósito) — conferido contra o critério de avaliação 07. |
 | 2026-09-16 | Projeto de interface (storyboards + wireframes) | Backlog → Em Progresso | Puxado para próximo. |
 | 2026-09-19 | Projeto de interface (storyboards + wireframes) | Em Progresso → Em Revisão → Concluído | 4 storyboards (cadastro/login, história+critérios, planejamento de sprint, painel do admin) com wireframes ASCII — conferido contra o critério de avaliação 06. |
 | 2026-09-19 | Descrição da infraestrutura de implantação | Backlog → Em Progresso | Puxado para próximo — único artefato de "requisitos/design" restante antes do protótipo. |
@@ -105,6 +107,7 @@ Cada cartão registra: **Nome**, **Descrição**, **Responsável** (sempre o aut
 | 2026-11-07 | Relatório final (formato IEEE) | Backlog → Em Progresso → Em Revisão → Concluído | Versões em português e inglês escritas e compiladas com capturas de tela reais e diagrama de arquitetura. |
 | 2026-11-11 | README em português + metadados do repositório | Backlog → Em Progresso → Concluído | README em português adicionado; descrição e tópicos do GitHub definidos. |
 | 2026-11-11 | Empacotar entrega (ZIP + teste de descompactação) | Backlog → Em Progresso → Em Revisão → Concluído | `ESW-241034353.ZIP` gerado fora do repositório (PDFs em PT-BR e EN, relatório, código-fonte); descompactado e verificado com sucesso. |
+| 2026-11-14 | Correções da autoavaliação (protótipo e documentação) | Backlog → Em Progresso → Em Revisão → Concluído | Autoavaliação contra os critérios encontrou 6 lacunas: filtro por período do log (US-36), campo cifrado inexistente (US-38), interface em inglês, passo de migração/gunicorn incorretos na infraestrutura, contagem de tabelas (7 vs 8) e ausência de storyboard de épicos/ordenação. Suíte passa de 20 para 22 testes. |
 
 ## Próximo Passo Recomendado
 

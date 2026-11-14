@@ -49,6 +49,6 @@ Em desenvolvimento local, essas variáveis são carregadas de um arquivo `.env` 
 1. Provisionar o ambiente (local ou hospedado) com Python 3.10+.
 2. Clonar o repositório e instalar dependências (`pip install -r requirements.txt`).
 3. Definir as variáveis de ambiente da seção 4.
-4. Executar as migrações/criação inicial do schema (`flask db upgrade` ou equivalente, a definir junto com o código).
-5. Iniciar a aplicação: `flask run` (demonstração local) ou `gunicorn app:app` atrás de um proxy com HTTPS (hospedagem).
+4. Criação do schema: não há migrações — a aplicação executa `db.create_all()` na primeira inicialização e cria o arquivo SQLite automaticamente (e a conta administradora, se `ADMIN_EMAIL`/`ADMIN_PASSWORD` estiverem definidas).
+5. Iniciar a aplicação: `flask run` (demonstração local) ou `gunicorn run:app` atrás de um proxy com HTTPS (hospedagem).
 6. Verificar que a conta administradora inicial foi criada com sucesso e que o painel `/admin` está acessível apenas a ela.

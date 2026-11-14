@@ -75,7 +75,7 @@ python3 -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().
 
 Paste the key into `ENCRYPTION_KEY` and set `SECRET_KEY`, `ADMIN_EMAIL` and `ADMIN_PASSWORD`.
 
-1. Run the test suite (20 tests):
+1. Run the test suite (22 tests):
 
 ```bash
 pytest
@@ -129,7 +129,7 @@ Deployment notes are in [`docs/en/infrastructure.md`](docs/en/infrastructure.md)
 
 ## Testing
 
-`pytest` runs 20 tests against an in-memory SQLite database:
+`pytest` runs 22 tests against an in-memory SQLite database:
 
 | File | Tests | What is checked |
 |------|------:|-----------------|
@@ -138,6 +138,7 @@ Deployment notes are in [`docs/en/infrastructure.md`](docs/en/infrastructure.md)
 | `test_security_fixes.py` | 3 | admin seeding never promotes an existing account, insecure `SECRET_KEY` rejected, uniform login path for unknown e-mail and wrong password |
 | `test_rice.py` | 2 | RICE score and zero-effort rejection |
 | `test_crypto.py` | 1 | encrypted field round trip |
+| `test_audit_and_encryption.py` | 2 | private project notes encrypted in the SQLite file, audit-log period filter |
 | `test_estimate_form.py` | 1 | RICE impact preselected when editing an estimate |
 | `test_pages_render.py` | 1 | key pages render under the Content Security Policy |
 

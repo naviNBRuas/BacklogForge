@@ -124,3 +124,30 @@
 ```
 
 > Note: a regular `user` account that tries to access `/admin/*` directly via URL gets a 403 (Access Denied) error screen, not a silent redirect — visually reinforcing the RBAC described in `non-functional-requirements.md` §3.
+
+## Storyboard 5 — Epics and Backlog Priority Sorting
+
+*Scenario: the PO groups stories into an epic and sorts the Product Backlog by RICE or MoSCoW (US-20 to US-23, US-32).*
+
+```
+┌─ Screen 1: Epics ───────────────────┐   ┌─ Screen 2: New Epic ──────────────┐
+│ ← Project X                         │   │ Name:        [______________]     │
+│ Epics           [ + New Epic ]      │──▶│ Description: [______________]     │
+│ • Authentication (3 stories)        │   │                    [ Save ]       │
+└─────────────────────────────────────┘   └───────────────┬───────────────────┘
+                                                          ▼
+┌─ Screen 3: Story — Estimate & Priority ───────────────────────────────────┐
+│ Story points: [5 ▾]  MoSCoW: [M ▾]  Epic: [Authentication ▾]              │
+│ Reach: [100]  Impact: [3 ▾]  Confidence: [100% ▾]  Effort: [3 ▾]         │
+│ RICE score: 100.0                                        [ Save ]         │
+└───────────────────────────────────────────┬───────────────────────────────┘
+                                            ▼
+┌─ Screen 4: Product Backlog sorted by RICE ────────────────────────────────┐
+│ Sort by: default | RICE | MoSCoW                                          │
+│ Story                                      Points  MoSCoW  RICE           │
+│ As a user, I want to create an account...     3      M     100.0          │
+│ As a user, I want to log in...                2      M      60.0          │
+└───────────────────────────────────────────────────────────────────────────┘
+```
+
+> Note: the prototype UI is in Portuguese (the course language); the terms Product Backlog, Sprint, story points, MoSCoW and RICE are kept as-is.

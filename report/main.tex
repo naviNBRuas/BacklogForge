@@ -63,7 +63,7 @@ BacklogForge is the individual solution to that assignment. Section~\ref{sec:pro
 
 % ===============================================================
 \section{Project Management with Kanban}\label{sec:process}
-The project was managed on a Kanban board with five columns: \emph{Backlog} (all identified work), \emph{To Do} (prioritized and ready), \emph{In Progress} (WIP limit of 1, since it is a solo project), \emph{Review} (self-review against the grading criteria), and \emph{Done}. Each card records its name, description, owner, priority, size estimate (S/M/L), status, and creation/completion dates, and every column transition is logged with a date and a note. The board grew from the nine required artifacts into 29 cards, including one card per implementation epic and cards for the gaps found in two audits: one against the assignment (authorship document, PDF export, video script, and an unimplemented sorting story) and a final end-to-end review before delivery (interface and form defects, and an outdated architecture description).
+The project was managed on a Kanban board with five columns: \emph{Backlog} (all identified work), \emph{To Do} (prioritized and ready), \emph{In Progress} (WIP limit of 1, since it is a solo project), \emph{Review} (self-review against the grading criteria), and \emph{Done}. Each card records its name, description, owner, priority, size estimate (S/M/L), status, and creation/completion dates, and every column transition is logged with a date and a note. The board grew from the nine required artifacts into 31 cards, including one card per implementation epic and cards for the gaps found in two audits: one against the assignment (authorship document, PDF export, video script, and an unimplemented sorting story) and a final end-to-end review before delivery (interface and form defects, and an outdated architecture description).
 
 % ===============================================================
 \section{Requirements}\label{sec:req}
@@ -111,7 +111,7 @@ BacklogForge is a layered monolith (Fig.~\ref{fig:architecture}) built with Flas
 The database has eight tables: \texttt{users}, \texttt{projects}, \texttt{product\_backlogs} (unique \texttt{project\_id}, enforcing one product backlog per project), \texttt{sprint\_backlogs}, \texttt{epics}, \texttt{user\_stories} (belonging to exactly one backlog, optionally linked to an epic, holding story points, MoSCoW, and the four RICE inputs), \texttt{acceptance\_criteria}, and \texttt{audit\_logs}. The design document provides an ER diagram and, for each table, its columns, keys, relationships, and purpose, plus the cascade-delete rules.
 
 \subsection{User Interface Design}
-Four storyboards, each a sequence of simple wireframes, cover the main scenarios: signing up and creating the first project; writing a story with criteria and estimates; planning a sprint by moving stories between backlogs; and using the administrator dashboard.
+Five storyboards, each a sequence of simple wireframes, cover the main scenarios: signing up and creating the first project; writing a story with criteria and estimates; planning a sprint by moving stories between backlogs; using the administrator dashboard; and grouping stories into epics with backlog sorting.
 
 % ===============================================================
 \section{Prototype}\label{sec:proto}

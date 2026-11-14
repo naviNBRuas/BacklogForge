@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
   <meta charset="utf-8">
   <title>{% block title %}BacklogForge{% endblock %}</title>
@@ -19,11 +19,11 @@
         {{ current_user.email }} —
         <form class="inline" method="post" action="{{ url_for('auth.logout') }}">
           <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-          <button type="submit">Log out</button>
+          <button type="submit">Sair</button>
         </form>
       {% else %}
-        <a href="{{ url_for('auth.login') }}">Log in</a>
-        <a href="{{ url_for('auth.signup') }}">Sign up</a>
+        <a href="{{ url_for('auth.login') }}">Entrar</a>
+        <a href="{{ url_for('auth.signup') }}">Cadastrar-se</a>
       {% endif %}
     </div>
   </nav>

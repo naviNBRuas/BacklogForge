@@ -1,3 +1,5 @@
+from datetime import datetime, timedelta
+
 from flask import render_template, request
 from flask_login import login_required
 
@@ -40,6 +42,13 @@ def audit_logs():
     query = AuditLog.query
     user_id = request.args.get("user_id", type=int)
     action = request.args.get("action", type=str)
+    date_from = _parse_date(request.args.get("date_from"))
+    date_to = _parse_date(request.args.get("date_to"))
+    if date_from:
+        query = query.filter(AuditLog.created_at >= date_from)
+    if date_to:
+        # inclui o dia final inteiro
+        query = query.filter(AuditLog.created_at < date_to + timedelta(days=1))
     if user_id:
         query = query.filter(AuditLog.actor_id == user_id)
     if action:
@@ -49,4 +58,12 @@ def audit_logs():
     return render_template(
         "admin/audit_logs.html", logs=logs, users=User.query.all(), selected_user_id=user_id,
         selected_action=action,
+        date_from=request.args.get("date_from", ""), date_to=request.args.get("date_to", ""),
     )
+
+
+def _parse_date(value):
+    try:
+        return datetime.strptime(value, "%Y-%m-%d") if value else None
+    except ValueError:
+        return None

@@ -4,5 +4,5 @@ from wtforms.validators import DataRequired, Length
 
 
 class EpicForm(FlaskForm):
-    name = StringField("Name", validators=[DataRequired(), Length(max=200)])
-    description = TextAreaField("Description")
+    name = StringField("Nome", validators=[DataRequired(), Length(max=200)])
+    description = TextAreaField("Descrição")

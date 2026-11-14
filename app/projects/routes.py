@@ -24,6 +24,7 @@ def create():
         project = Project(
             name=form.name.data,
             description=form.description.data,
+            private_notes=form.private_notes.data or None,
             owner_id=current_user.id,
         )
         db.session.add(project)
@@ -51,6 +52,7 @@ def edit(project_id):
     if form.validate_on_submit():
         project.name = form.name.data
         project.description = form.description.data
+        project.private_notes = form.private_notes.data or None
         db.session.commit()
         audit.log(current_user, "update", "project", project.id)
         return redirect(url_for("projects.detail", project_id=project.id))
@@ -66,7 +68,7 @@ def delete(project_id):
     db.session.delete(project)
     db.session.commit()
     audit.log(current_user, "delete", "project", project_id_for_log)
-    flash("Project deleted.", "success")
+    flash("Projeto excluído.", "success")
     return redirect(url_for("projects.index"))
 
 

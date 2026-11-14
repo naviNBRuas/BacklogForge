@@ -5,27 +5,27 @@
 <h1>{{ sprint.name }}</h1>
 <p>{{ sprint.start_date or '' }} – {{ sprint.end_date or '' }}</p>
 <p>
-  <a href="{{ url_for('backlogs.edit_sprint', project_id=project.id, sprint_id=sprint.id) }}">Edit</a>
+  <a href="{{ url_for('backlogs.edit_sprint', project_id=project.id, sprint_id=sprint.id) }}">Editar</a>
   <form class="inline" method="post" action="{{ url_for('backlogs.delete_sprint', project_id=project.id, sprint_id=sprint.id) }}"
-        data-confirm="Delete this sprint? Stories return to the Product Backlog.">
+        data-confirm="Excluir esta sprint? As histórias voltam ao Product Backlog.">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-    <button type="submit">Delete</button>
+    <button type="submit">Excluir</button>
   </form>
 </p>
 
 <p>
-  Sort by:
-  <a href="{{ url_for('backlogs.sprint_detail', project_id=project.id, sprint_id=sprint.id) }}">default</a> |
+  Ordenar por:
+  <a href="{{ url_for('backlogs.sprint_detail', project_id=project.id, sprint_id=sprint.id) }}">padrão</a> |
   <a href="{{ url_for('backlogs.sprint_detail', project_id=project.id, sprint_id=sprint.id, sort='rice') }}">RICE</a> |
   <a href="{{ url_for('backlogs.sprint_detail', project_id=project.id, sprint_id=sprint.id, sort='moscow') }}">MoSCoW</a>
 </p>
 
 {% if stories %}
 <table>
-  <tr><th>Story</th><th>Points</th><th>MoSCoW</th><th>RICE</th></tr>
+  <tr><th>História</th><th>Pontos</th><th>MoSCoW</th><th>RICE</th></tr>
   {% for story in stories %}
   <tr>
-    <td><a href="{{ url_for('stories.detail', project_id=project.id, story_id=story.id) }}">As a {{ story.role_text }}, I want {{ story.action_text }}</a></td>
+    <td><a href="{{ url_for('stories.detail', project_id=project.id, story_id=story.id) }}">Como {{ story.role_text }}, eu quero {{ story.action_text }}</a></td>
     <td>{{ story.story_points if story.story_points is not none else '—' }}</td>
     <td>{{ story.moscow or '—' }}</td>
     <td>{{ '%.1f'|format(story.rice_score) if story.rice_score is not none else '—' }}</td>
@@ -33,6 +33,6 @@
   {% endfor %}
 </table>
 {% else %}
-<p>No stories in this sprint yet — move some in from the Product Backlog.</p>
+<p>Nenhuma história nesta sprint ainda — mova algumas do Product Backlog.</p>
 {% endif %}
 {% endblock %}

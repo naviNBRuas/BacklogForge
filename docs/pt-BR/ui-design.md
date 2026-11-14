@@ -124,3 +124,30 @@
 ```
 
 > Nota: uma conta `user` comum que tente acessar `/admin/*` diretamente pela URL recebe uma tela de erro 403 (Acesso Negado), não redirecionamento silencioso — reforça visualmente o RBAC descrito em `non-functional-requirements.md` §3.
+
+## Storyboard 5 — Épicos e Ordenação do Backlog por Prioridade
+
+*Cenário: o PO agrupa histórias em um épico e ordena o Product Backlog por RICE ou MoSCoW (US-20 a US-23, US-32).*
+
+```
+┌─ Tela 1: Épicos ────────────────────┐   ┌─ Tela 2: Novo Épico ──────────────┐
+│ ← Projeto X                         │   │ Nome:      [______________]       │
+│ Épicos          [ + Novo Épico ]    │──▶│ Descrição: [______________]       │
+│ • Autenticação (3 histórias)        │   │                    [ Salvar ]     │
+└─────────────────────────────────────┘   └───────────────┬───────────────────┘
+                                                          ▼
+┌─ Tela 3: História — Estimativa e Prioridade ──────────────────────────────┐
+│ Story points: [5 ▾]  MoSCoW: [M ▾]  Épico: [Autenticação ▾]              │
+│ Reach: [100]  Impact: [3 ▾]  Confidence: [100% ▾]  Effort: [3 ▾]         │
+│ Pontuação RICE: 100.0                                    [ Salvar ]       │
+└───────────────────────────────────────────┬───────────────────────────────┘
+                                            ▼
+┌─ Tela 4: Product Backlog ordenado por RICE ───────────────────────────────┐
+│ Ordenar por: padrão | RICE | MoSCoW                                       │
+│ História                                   Pontos  MoSCoW  RICE           │
+│ Como usuário, eu quero criar conta...         3      M     100.0          │
+│ Como usuário, eu quero fazer login...         2      M      60.0          │
+└───────────────────────────────────────────────────────────────────────────┘
+```
+
+> Nota: a interface do protótipo está em português (idioma da disciplina), com os termos Product Backlog, Sprint, story points, MoSCoW e RICE mantidos no original.

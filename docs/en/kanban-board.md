@@ -57,6 +57,8 @@ Each card records: **Name**, **Description**, **Owner** (always the author, solo
 | Align architecture notebook with code | Notebook described a `services.py` layer the code doesn't have — rewritten to the real routes + domain helpers structure (EN + PT-BR) | Navinchandry Bittencourt Ruas | High | S | Done | 2026-11-02 | 2026-11-05 |
 | README in Portuguese + repository metadata | `README_PT_BR.md`, `pytest.ini`, GitHub description and topics | Navinchandry Bittencourt Ruas | Low | S | Done | 2026-11-09 | 2026-11-11 |
 | Package the delivery (ZIP + unpack test) | Name `ESW-241034353.ZIP`, check integrity and no viruses | Navinchandry Bittencourt Ruas | High | S | Done | 2026-08-27 | 2026-11-11 |
+| Self-assessment fixes (prototype) | Audit-log period filter (US-36), encrypted `private_notes` field via `EncryptedString` (US-38), UI translated to Portuguese | Navinchandry Bittencourt Ruas | High | M | Done | 2026-11-14 | 2026-11-14 |
+| Self-assessment fixes (documentation) | Infrastructure (no migrations; `gunicorn run:app`), table count, epics/sorting storyboard, test count | Navinchandry Bittencourt Ruas | Medium | S | Done | 2026-11-14 | 2026-11-14 |
 
 > Current WIP (In Progress column): **1/1** — within the limit. New cards are added to the Backlog as subtasks emerge (e.g., the 8 implementation cards above were born from breaking the user story backlog into epics, when that card was completed).
 
@@ -83,7 +85,7 @@ Each card records: **Name**, **Description**, **Owner** (always the author, solo
 | 2026-09-10 | Architecture notebook | To Do → In Progress | Pulled next: the security/RBAC decisions from the NFR doc (previous item) are a direct prerequisite for the architecture mechanisms to be described here. |
 | 2026-09-13 | Architecture notebook | In Progress → Review → Done | Document covers goals, assumptions, dependencies, decisions/constraints, mechanisms, abstractions, perspectives, and tool impact — checked against grading criterion 05. |
 | 2026-09-13 | Physical database design | Backlog → To Do → In Progress | Pulled next: the entities and relationships already defined in the notebook's section 7 are the direct basis for the physical schema. |
-| 2026-09-16 | Physical database design | In Progress → Review → Done | ER diagram (mermaid) + 7 tables described (name, columns, keys, relationships, purpose) — checked against grading criterion 07. |
+| 2026-09-16 | Physical database design | In Progress → Review → Done | ER diagram (mermaid) + 8 tables described (name, columns, keys, relationships, purpose) — checked against grading criterion 07. |
 | 2026-09-16 | User interface design (storyboards + wireframes) | Backlog → In Progress | Pulled next. |
 | 2026-09-19 | User interface design (storyboards + wireframes) | In Progress → Review → Done | 4 storyboards (signup/login, story+criteria, sprint planning, admin dashboard) with ASCII wireframes — checked against grading criterion 06. |
 | 2026-09-19 | Deployment infrastructure description | Backlog → In Progress | Pulled next — the last remaining "requirements/design" artifact before the prototype. |
@@ -105,6 +107,7 @@ Each card records: **Name**, **Description**, **Owner** (always the author, solo
 | 2026-11-07 | Final report (IEEE format) | Backlog → In Progress → Review → Done | English and Portuguese versions written and compiled with real screenshots and an architecture diagram. |
 | 2026-11-11 | README in Portuguese + repository metadata | Backlog → In Progress → Done | Portuguese README added; GitHub description and topics set. |
 | 2026-11-11 | Package the delivery (ZIP + unpack test) | Backlog → In Progress → Review → Done | `ESW-241034353.ZIP` built outside the repository (PDFs in PT-BR and EN, report, source code); unpacked and checked successfully. |
+| 2026-11-14 | Self-assessment fixes (prototype and documentation) | Backlog → In Progress → Review → Done | Self-assessment against the criteria found 6 gaps: audit-log period filter (US-36), missing encrypted field (US-38), English UI, wrong migration/gunicorn steps in the infrastructure doc, table count (7 vs 8), and no epics/sorting storyboard. Test suite goes from 20 to 22 tests. |
 
 ## Recommended Next Step
 

@@ -29,6 +29,7 @@ erDiagram
         int id PK
         string name
         text description
+        text private_notes "encrypted (Fernet)"
         int owner_id FK
         datetime created_at
     }
@@ -106,6 +107,7 @@ erDiagram
 | `id` | INTEGER | PK, autoincrement | Unique identifier. |
 | `name` | VARCHAR(200) | NOT NULL | Project name. |
 | `description` | TEXT | optional | Free-text description. |
+| `private_notes` | TEXT (encrypted) | optional, `EncryptedString` type | Private project notes, encrypted with Fernet before being written (US-38). In the SQLite file the value appears as ciphertext. |
 | `owner_id` | INTEGER | FK → `users.id`, NOT NULL | Project owner/creator. |
 | `created_at` | DATETIME | NOT NULL, default now | Creation date. |
 
@@ -200,4 +202,4 @@ erDiagram
 
 ## Encrypted-at-Rest Fields
 
-No field in the schema above is sensitive enough to require encryption in the current MVP (the only credential, `password_hash`, is already an irreversible hash, not an encryption). The `EncryptedString` mechanism described in `architecture-notebook.md` §5–6 is available for immediate use if a sensitive field is added in the future (e.g., a private-notes field on `projects`), with no architecture change required.
+The `projects.private_notes` column uses the `EncryptedString` type (see `architecture-notebook.md` §5–6): the value is encrypted with Fernet (AES) before being written and decrypted when read by the application, transparently to the routes. The only credential, `password_hash`, is already an irreversible Argon2 hash and is therefore not encrypted.
