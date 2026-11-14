@@ -19,7 +19,7 @@ BacklogForge is a web system for agile requirements management, built as the ind
 - vision and scope, non-functional requirements and 38 user stories grouped into 9 epics
 - architecture notebook, UI design (storyboards and wireframes) and physical database design
 - a working prototype covering every user story, with 20 automated tests
-- deployment infrastructure description and a demo video script
+- deployment infrastructure description and the demo video
 - textual artifacts exported as PDF (Instruction 7) and a final report in IEEE format
 
 ## Tech stack
@@ -155,12 +155,10 @@ Every deliverable exists in English ([`docs/en/`](docs/en)) and in Brazilian Por
 | 5 | Architecture notebook | [`architecture-notebook.md`](docs/en/architecture-notebook.md) | [`architecture-notebook.md`](docs/pt-BR/architecture-notebook.md) |
 | 6 | User interface design (storyboards and wireframes) | [`ui-design.md`](docs/en/ui-design.md) | [`ui-design.md`](docs/pt-BR/ui-design.md) |
 | 7 | Physical database design | [`database-design.md`](docs/en/database-design.md) | [`database-design.md`](docs/pt-BR/database-design.md) |
-| 8 | Prototype and demo video script | [`app/`](app), [`video-script.md`](docs/en/video-script.md) | [`app/`](app), [`video-script.md`](docs/pt-BR/video-script.md) |
+| 8 | Prototype | [`app/`](app) | [`app/`](app) |
 | 9 | Deployment infrastructure | [`infrastructure.md`](docs/en/infrastructure.md) | [`infrastructure.md`](docs/pt-BR/infrastructure.md) |
 | — | Authorship | [`authorship.md`](docs/en/authorship.md) | [`autoria.md`](docs/pt-BR/autoria.md) |
 | — | Tech stack | [`tech-stack.md`](docs/en/tech-stack.md) | [`tech-stack.md`](docs/pt-BR/tech-stack.md) |
-
-The demo video is recorded from the script in artifact 8.
 
 ## Repository layout
 

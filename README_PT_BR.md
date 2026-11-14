@@ -19,7 +19,7 @@ O BacklogForge é um sistema web de gestão ágil de requisitos, desenvolvido co
 - visão e escopo, requisitos não funcionais e 38 histórias de usuário agrupadas em 9 épicos
 - architecture notebook, projeto de interface (storyboards e wireframes) e projeto físico de banco de dados
 - protótipo funcional que cobre todas as histórias de usuário, com 25 testes automatizados
-- descrição da infraestrutura de implantação e roteiro do vídeo de demonstração
+- descrição da infraestrutura de implantação e o vídeo de demonstração
 - documentos textuais exportados em PDF (Instrução 7) e relatório final no formato IEEE
 
 ## Stack tecnológica
@@ -155,12 +155,10 @@ Todos os entregáveis existem em português ([`docs/pt-BR/`](docs/pt-BR)), a ver
 | 5 | Architecture notebook | [`architecture-notebook.md`](docs/pt-BR/architecture-notebook.md) | [`architecture-notebook.md`](docs/en/architecture-notebook.md) |
 | 6 | Projeto de interface (storyboards e wireframes) | [`ui-design.md`](docs/pt-BR/ui-design.md) | [`ui-design.md`](docs/en/ui-design.md) |
 | 7 | Projeto físico de banco de dados | [`database-design.md`](docs/pt-BR/database-design.md) | [`database-design.md`](docs/en/database-design.md) |
-| 8 | Protótipo e roteiro do vídeo | [`app/`](app), [`video-script.md`](docs/pt-BR/video-script.md) | [`app/`](app), [`video-script.md`](docs/en/video-script.md) |
+| 8 | Protótipo | [`app/`](app) | [`app/`](app) |
 | 9 | Infraestrutura de implantação | [`infrastructure.md`](docs/pt-BR/infrastructure.md) | [`infrastructure.md`](docs/en/infrastructure.md) |
 | — | Autoria | [`autoria.md`](docs/pt-BR/autoria.md) | [`authorship.md`](docs/en/authorship.md) |
 | — | Stack tecnológica | [`tech-stack.md`](docs/pt-BR/tech-stack.md) | [`tech-stack.md`](docs/en/tech-stack.md) |
-
-O vídeo de demonstração é gravado a partir do roteiro do artefato 8.
 
 ## Estrutura do repositório
 
