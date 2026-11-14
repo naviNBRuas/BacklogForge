@@ -148,7 +148,7 @@ The prototype implements all 38 stories with server-rendered Jinja2 pages over S
 \end{figure}
 
 \subsection{Testing}
-An automated suite of 20 \texttt{pytest} tests covers sign-up and password hashing, audited failed logins, redirection of anonymous users, isolation between users' projects, CRUD for every entity, moving stories and deleting sprints, the RICE formula, sorting by RICE and MoSCoW, administrator-only access, encryption at rest, and the fixes from a security review. The system test required by the assignment is demonstrated in the video, which follows a checklist with one success scenario per service (Epics 1--9).
+An automated suite of 25 \texttt{pytest} tests covers sign-up and password hashing, audited failed logins, redirection of anonymous users, isolation between users' projects, CRUD for every entity, moving stories and deleting sprints and projects (cascading), the RICE formula, sorting by RICE and MoSCoW, administrator-only access, encryption at rest, and the fixes from a security review. The system test required by the assignment is demonstrated in the video, which follows a checklist with one success scenario per service (Epics 1--9).
 
 During final testing, two defects were found and fixed: the strict CSP blocked the inline stylesheet and the delete-confirmation handlers (they were moved to static files), and the story form did not pre-select integer impact values (e.g., 2 stored as 2.0), so saving it again cleared the impact. A regression test now covers the second defect.
 
