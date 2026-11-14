@@ -58,3 +58,6 @@ button {
 button:hover { background: var(--primary-hover); }
 form[data-confirm] button { background: #fff; color: var(--danger); border-color: var(--danger); }
 form[data-confirm] button:hover { background: #fdecea; }
+
+form.filters { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 1rem; }
+form.filters label { display: flex; align-items: center; gap: 0.35rem; }
