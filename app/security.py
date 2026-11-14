@@ -20,7 +20,5 @@ def require_role(role):
 def require_project_owner(project):
     if not current_user.is_authenticated:
         abort(403)
-    if current_user.is_admin:
-        return
     if project.owner_id != current_user.id:
         abort(403)

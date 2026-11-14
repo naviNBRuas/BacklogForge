@@ -148,6 +148,7 @@ class AuditLog(db.Model):
     action = db.Column(db.String(50), nullable=False)
     entity_type = db.Column(db.String(50))
     entity_id = db.Column(db.Integer)
+    detail = db.Column(db.String(255))  # ex.: e-mail tentado em falhas de login (nunca a senha)
     created_at = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
 
     actor = db.relationship("User")

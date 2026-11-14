@@ -56,7 +56,7 @@ def login():
             audit.log(user, "login", "user", user.id)
             return redirect(url_for("projects.index"))
 
-        audit.log(None, "login_failed", "user", None)
+        audit.log(None, "login_failed", "user", None, detail=(form.email.data or "")[:255])
         flash("E-mail ou senha inválidos.", "danger")
 
     return render_template("auth/login.html", form=form)

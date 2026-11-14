@@ -80,6 +80,7 @@ erDiagram
         string action
         string entity_type
         int entity_id
+        string detail "ex.: e-mail tentado"
         datetime created_at
     }
 ```
@@ -192,6 +193,7 @@ erDiagram
 | `action` | VARCHAR(50) | NOT NULL | Ex.: `create`, `update`, `delete`, `login`, `logout`, `login_failed`. |
 | `entity_type` | VARCHAR(50) | nullable | Ex.: `project`, `user_story`, `epic` — nulo para eventos de autenticação. |
 | `entity_id` | INTEGER | nullable | Id da entidade afetada. |
+| `detail` | VARCHAR(255) | nullable | Informação adicional; em `login_failed` guarda o e-mail tentado (nunca a senha) — US-35. |
 | `created_at` | DATETIME | NOT NULL, default now | Timestamp do evento. |
 
 ## Notas sobre Exclusão em Cascata

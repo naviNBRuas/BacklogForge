@@ -80,6 +80,7 @@ erDiagram
         string action
         string entity_type
         int entity_id
+        string detail "e.g. attempted e-mail"
         datetime created_at
     }
 ```
@@ -192,6 +193,7 @@ erDiagram
 | `action` | VARCHAR(50) | NOT NULL | E.g. `create`, `update`, `delete`, `login`, `logout`, `login_failed`. |
 | `entity_type` | VARCHAR(50) | nullable | E.g. `project`, `user_story`, `epic` — null for authentication events. |
 | `entity_id` | INTEGER | nullable | Id of the affected entity. |
+| `detail` | VARCHAR(255) | nullable | Extra information; for `login_failed` it stores the attempted e-mail (never the password) — US-35. |
 | `created_at` | DATETIME | NOT NULL, default now | Event timestamp. |
 
 ## Notes on Cascading Deletes

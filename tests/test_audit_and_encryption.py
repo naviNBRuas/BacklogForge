@@ -43,3 +43,23 @@ def test_audit_log_filters_by_period(app, client):
         f"/admin/audit-logs?date_from={past:%Y-%m-%d}&date_to={today}"
     ).get_data(as_text=True)
     assert "old_event" in everything
+
+
+def test_failed_login_audit_records_attempted_email_but_not_password(app, client):
+    client.post("/auth/login", data={"email": "nope@example.com", "password": "senha-errada-123"})
+    with app.app_context():
+        entry = AuditLog.query.filter_by(action="login_failed").one()
+        assert entry.detail == "nope@example.com"
+        assert "senha-errada-123" not in (entry.detail or "")
+
+
+def test_admin_cannot_open_or_edit_other_users_projects(app, client):
+    signup_and_login(client, email="owner@example.com")
+    client.post("/projects/new", data={"name": "Privado", "description": ""})
+    client.post("/auth/logout")
+
+    _make_admin(client, app)
+    assert client.get("/projects/1").status_code == 403
+    assert client.post("/projects/1/edit", data={"name": "hack", "description": ""}).status_code == 403
+    assert client.post("/projects/1/delete").status_code == 403
+    assert client.get("/admin/projects").status_code == 200  # monitoramento continua permitido
