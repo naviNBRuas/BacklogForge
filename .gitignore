@@ -37,3 +37,6 @@ report/figures/*.log
 
 # Python tooling
 .pytest_cache/
+
+# Deliverable bundle (assembled by hand, never committed)
+ZIP/

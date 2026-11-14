@@ -108,6 +108,7 @@ Each card records: **Name**, **Description**, **Owner** (always the author, solo
 | 2026-11-11 | README in Portuguese + repository metadata | Backlog → In Progress → Done | Portuguese README added; GitHub description and topics set. |
 | 2026-11-11 | Package the delivery (ZIP + unpack test) | Backlog → In Progress → Review → Done | `ESW-241034353.ZIP` built outside the repository (PDFs in PT-BR and EN, report, source code); unpacked and checked successfully. |
 | 2026-11-14 | Self-assessment fixes (prototype and documentation) | Backlog → In Progress → Review → Done | Self-assessment against the criteria found 6 gaps: audit-log period filter (US-36), missing encrypted field (US-38), English UI, wrong migration/gunicorn steps in the infrastructure doc, table count (7 vs 8), and no epics/sorting storyboard. Test suite goes from 20 to 24 tests. Also: the admin no longer bypasses project ownership (monitoring-only, as documented) and failed-login audit entries now record the attempted e-mail (`audit_logs.detail`). |
+| 2026-11-14 | Video rehearsal and UI polish | Backlog → In Progress → Review → Done | Full run of the script in a real browser: redesigned interface (card layout, navigation, favicon), the "Move to" field got a label, and deleting a project now also deletes its stories (they were left orphaned). Test suite goes from 24 to 25 tests; report screenshots retaken. |
 
 ## Recommended Next Step
 

@@ -18,7 +18,7 @@ O BacklogForge é um sistema web de gestão ágil de requisitos, desenvolvido co
 - gerenciamento do projeto com Kanban, do backlog à conclusão
 - visão e escopo, requisitos não funcionais e 38 histórias de usuário agrupadas em 9 épicos
 - architecture notebook, projeto de interface (storyboards e wireframes) e projeto físico de banco de dados
-- protótipo funcional que cobre todas as histórias de usuário, com 24 testes automatizados
+- protótipo funcional que cobre todas as histórias de usuário, com 25 testes automatizados
 - descrição da infraestrutura de implantação e roteiro do vídeo de demonstração
 - documentos textuais exportados em PDF (Instrução 7) e relatório final no formato IEEE
 
@@ -75,7 +75,7 @@ python3 -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().
 
 Cole a chave em `ENCRYPTION_KEY` e defina `SECRET_KEY`, `ADMIN_EMAIL` e `ADMIN_PASSWORD`.
 
-1. Rode a suíte de testes (24 testes):
+1. Rode a suíte de testes (25 testes):
 
 ```bash
 pytest
@@ -129,11 +129,11 @@ As notas de implantação estão em [`docs/pt-BR/infrastructure.md`](docs/pt-BR/
 
 ## Testes
 
-`pytest` executa 24 testes sobre um banco SQLite em memória:
+`pytest` executa 25 testes sobre um banco SQLite em memória:
 
 | Arquivo | Testes | O que é verificado |
 |---------|-------:|--------------------|
-| `test_flow.py` | 8 | hash da senha no cadastro, falhas de login auditadas, redirecionamento para o login, criação do product backlog, isolamento de projetos entre usuários, ciclo de vida completo de uma história, painel restrito ao administrador |
+| `test_flow.py` | 9 | hash da senha no cadastro, falhas de login auditadas, redirecionamento para o login, criação do product backlog, isolamento de projetos entre usuários, ciclo de vida completo de uma história, painel restrito ao administrador, exclusão do projeto em cascata (histórias e critérios) |
 | `test_sorting.py` | 4 | ordenação por RICE e MoSCoW, ordem original sem ordenação e o endpoint de ordenação |
 | `test_security_fixes.py` | 3 | a criação do administrador nunca promove uma conta existente, `SECRET_KEY` insegura rejeitada, mesmo caminho de login para e-mail desconhecido e senha errada |
 | `test_rice.py` | 2 | pontuação RICE e rejeição de esforço zero |

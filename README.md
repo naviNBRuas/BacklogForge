@@ -75,7 +75,7 @@ python3 -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().
 
 Paste the key into `ENCRYPTION_KEY` and set `SECRET_KEY`, `ADMIN_EMAIL` and `ADMIN_PASSWORD`.
 
-1. Run the test suite (24 tests):
+1. Run the test suite (25 tests):
 
 ```bash
 pytest
@@ -129,11 +129,11 @@ Deployment notes are in [`docs/en/infrastructure.md`](docs/en/infrastructure.md)
 
 ## Testing
 
-`pytest` runs 24 tests against an in-memory SQLite database:
+`pytest` runs 25 tests against an in-memory SQLite database:
 
 | File | Tests | What is checked |
 |------|------:|-----------------|
-| `test_flow.py` | 8 | sign-up hashing, audited login failures, login redirects, product backlog creation, project isolation between users, the full story lifecycle, admin-only dashboard |
+| `test_flow.py` | 9 | sign-up hashing, audited login failures, login redirects, product backlog creation, project isolation between users, the full story lifecycle, admin-only dashboard, project deletion cascading to stories and criteria |
 | `test_sorting.py` | 4 | RICE and MoSCoW ordering, unsorted fallback and the sort endpoint |
 | `test_security_fixes.py` | 3 | admin seeding never promotes an existing account, insecure `SECRET_KEY` rejected, uniform login path for unknown e-mail and wrong password |
 | `test_rice.py` | 2 | RICE score and zero-effort rejection |

@@ -108,6 +108,7 @@ Cada cartão registra: **Nome**, **Descrição**, **Responsável** (sempre o aut
 | 2026-11-11 | README em português + metadados do repositório | Backlog → Em Progresso → Concluído | README em português adicionado; descrição e tópicos do GitHub definidos. |
 | 2026-11-11 | Empacotar entrega (ZIP + teste de descompactação) | Backlog → Em Progresso → Em Revisão → Concluído | `ESW-241034353.ZIP` gerado fora do repositório (PDFs em PT-BR e EN, relatório, código-fonte); descompactado e verificado com sucesso. |
 | 2026-11-14 | Correções da autoavaliação (protótipo e documentação) | Backlog → Em Progresso → Em Revisão → Concluído | Autoavaliação contra os critérios encontrou 6 lacunas: filtro por período do log (US-36), campo cifrado inexistente (US-38), interface em inglês, passo de migração/gunicorn incorretos na infraestrutura, contagem de tabelas (7 vs 8) e ausência de storyboard de épicos/ordenação. Suíte passa de 20 para 24 testes. Também: o admin não ignora mais a posse do projeto (somente monitoramento, como documentado) e as falhas de login registram o e-mail tentado (`audit_logs.detail`). |
+| 2026-11-14 | Ensaio do vídeo e polimento da interface | Backlog → Em Progresso → Em Revisão → Concluído | Ensaio completo do roteiro em navegador real: interface redesenhada (layout em cartões, navegação, favicon), campo "Mover para" ganhou rótulo e a exclusão do projeto passou a apagar também as histórias (antes ficavam órfãs). Suíte passa de 24 para 25 testes; capturas do relatório refeitas. |
 
 ## Próximo Passo Recomendado
 
