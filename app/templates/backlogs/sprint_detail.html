@@ -1,19 +1,19 @@
 {% extends "base.html" %}
 {% block title %}{{ sprint.name }}{% endblock %}
 {% block content %}
-<p><a href="{{ url_for('projects.detail', project_id=project.id) }}">&larr; {{ project.name }}</a></p>
+<p class="back"><a href="{{ url_for('projects.detail', project_id=project.id) }}">&larr; {{ project.name }}</a></p>
 <h1>{{ sprint.name }}</h1>
 <p>{{ sprint.start_date or '' }} – {{ sprint.end_date or '' }}</p>
-<p>
-  <a href="{{ url_for('backlogs.edit_sprint', project_id=project.id, sprint_id=sprint.id) }}">Editar</a>
+<div class="actions">
+  <a class="btn secondary" href="{{ url_for('backlogs.edit_sprint', project_id=project.id, sprint_id=sprint.id) }}">Editar</a>
   <form class="inline" method="post" action="{{ url_for('backlogs.delete_sprint', project_id=project.id, sprint_id=sprint.id) }}"
         data-confirm="Excluir esta sprint? As histórias voltam ao Product Backlog.">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     <button type="submit">Excluir</button>
   </form>
-</p>
+</div>
 
-<p>
+<p class="sortbar">
   Ordenar por:
   <a href="{{ url_for('backlogs.sprint_detail', project_id=project.id, sprint_id=sprint.id) }}">padrão</a> |
   <a href="{{ url_for('backlogs.sprint_detail', project_id=project.id, sprint_id=sprint.id, sort='rice') }}">RICE</a> |

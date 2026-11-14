@@ -1,12 +1,15 @@
 {% extends "base.html" %}
-{% block title %}Entrar{% endblock %}
+{% block title %}Entrar</div>
+{% endblock %}
 {% block content %}
+<div class="auth">
 <h1>Entrar</h1>
-<form method="post">
+<form method="post" class="card">
   {{ form.hidden_tag() }}
   <div class="field">{{ form.email.label }} {{ form.email() }}</div>
   <div class="field">{{ form.password.label }} {{ form.password() }}</div>
   <button type="submit">Entrar</button>
 </form>
 <p>Não tem conta? <a href="{{ url_for('auth.signup') }}">Cadastrar-se</a></p>
+</div>
 {% endblock %}

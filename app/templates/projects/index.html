@@ -2,7 +2,7 @@
 {% block title %}Meus Projetos{% endblock %}
 {% block content %}
 <h1>Meus Projetos</h1>
-<p><a href="{{ url_for('projects.create') }}">+ Novo Projeto</a></p>
+<p><a class="btn" href="{{ url_for('projects.create') }}">+ Novo Projeto</a></p>
 {% if projects %}
 <table>
   <tr><th>Nome</th><th>Criado em</th><th></th></tr>

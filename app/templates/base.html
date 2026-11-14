@@ -2,21 +2,23 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
   <title>{% block title %}BacklogForge{% endblock %}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
   <script src="{{ url_for('static', filename='app.js') }}" defer></script>
 </head>
 <body>
   <nav>
+   <div class="nav-inner">
     <div>
-      <a href="{{ url_for('projects.index') }}">BacklogForge</a>
+      <a class="brand" href="{{ url_for('projects.index') }}">BacklogForge</a>
       {% if current_user.is_authenticated and current_user.is_admin %}
         <a href="{{ url_for('admin.dashboard') }}">Admin</a>
       {% endif %}
     </div>
-    <div>
+    <div class="user">
       {% if current_user.is_authenticated %}
-        {{ current_user.email }} —
+        <span>{{ current_user.email }}</span>
         <form class="inline" method="post" action="{{ url_for('auth.logout') }}">
           <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
           <button type="submit">Sair</button>
@@ -26,7 +28,10 @@
         <a href="{{ url_for('auth.signup') }}">Cadastrar-se</a>
       {% endif %}
     </div>
+   </div>
   </nav>
+
+  <main>
 
   {% with messages = get_flashed_messages(with_categories=true) %}
     {% for category, message in messages %}
@@ -35,5 +40,6 @@
   {% endwith %}
 
   {% block content %}{% endblock %}
+  </main>
 </body>
 </html>

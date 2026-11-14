@@ -1,11 +1,11 @@
 {% extends "base.html" %}
 {% block title %}Product Backlog{% endblock %}
 {% block content %}
-<p><a href="{{ url_for('projects.detail', project_id=project.id) }}">&larr; {{ project.name }}</a></p>
+<p class="back"><a href="{{ url_for('projects.detail', project_id=project.id) }}">&larr; {{ project.name }}</a></p>
 <h1>Product Backlog</h1>
-<p><a href="{{ url_for('stories.create', project_id=project.id) }}">+ Nova História</a></p>
+<p><a class="btn" href="{{ url_for('stories.create', project_id=project.id) }}">+ Nova História</a></p>
 
-<p>
+<p class="sortbar">
   Ordenar por:
   <a href="{{ url_for('backlogs.product', project_id=project.id) }}">padrão</a> |
   <a href="{{ url_for('backlogs.product', project_id=project.id, sort='rice') }}">RICE</a> |

@@ -1,17 +1,17 @@
 {% extends "base.html" %}
 {% block title %}{{ epic.name }}{% endblock %}
 {% block content %}
-<p><a href="{{ url_for('epics.index', project_id=project.id) }}">&larr; Épicos</a></p>
+<p class="back"><a href="{{ url_for('epics.index', project_id=project.id) }}">&larr; Épicos</a></p>
 <h1>{{ epic.name }}</h1>
 <p>{{ epic.description }}</p>
-<p>
-  <a href="{{ url_for('epics.edit', project_id=project.id, epic_id=epic.id) }}">Editar</a>
+<div class="actions">
+  <a class="btn secondary" href="{{ url_for('epics.edit', project_id=project.id, epic_id=epic.id) }}">Editar</a>
   <form class="inline" method="post" action="{{ url_for('epics.delete', project_id=project.id, epic_id=epic.id) }}"
         data-confirm="Excluir este épico? As histórias vinculadas apenas serão desvinculadas.">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     <button type="submit">Excluir</button>
   </form>
-</p>
+</div>
 <h2>Histórias</h2>
 <ul>
   {% for story in epic.stories %}
