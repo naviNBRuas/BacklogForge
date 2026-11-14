@@ -65,6 +65,14 @@ def edit(project_id):
 def delete(project_id):
     project = _get_project_or_404(project_id)
     project_id_for_log = project.id
+    # Backlog->story relationships carry no cascade (deleting a sprint must hand its
+    # stories back to the Product Backlog), so delete the project's stories explicitly;
+    # their acceptance criteria then go with them via the story-level cascade.
+    stories = list(project.product_backlog.stories) if project.product_backlog else []
+    for sprint in project.sprint_backlogs:
+        stories.extend(sprint.stories)
+    for story in stories:
+        db.session.delete(story)
     db.session.delete(project)
     db.session.commit()
     audit.log(current_user, "delete", "project", project_id_for_log)

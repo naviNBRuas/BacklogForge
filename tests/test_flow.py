@@ -113,3 +113,23 @@ def test_admin_can_access_dashboard(app, client):
     client.post("/auth/login", data={"email": "admin@example.com", "password": "adminpass1"})
     resp = client.get("/admin/")
     assert resp.status_code == 200
+
+
+def test_deleting_project_cascades_to_stories_and_criteria(app, client):
+    from app.models import AcceptanceCriterion, UserStory
+
+    signup_and_login(client)
+    client.post("/projects/new", data={"name": "P", "description": ""})
+    client.post("/projects/1/backlogs/sprints/new", data={"name": "S1"})
+    for action in ("a", "b"):
+        client.post("/projects/1/product/stories/new", data={
+            "role_text": "r", "action_text": action, "benefit_text": "x"})
+    client.post("/projects/1/stories/1/criteria/new", data={
+        "given_text": "g", "when_text": "w", "then_text": "t"})
+    client.post("/projects/1/stories/2/move", data={"sprint_backlog_id": 1})
+
+    client.post("/projects/1/delete")
+
+    with app.app_context():
+        assert UserStory.query.count() == 0
+        assert AcceptanceCriterion.query.count() == 0
